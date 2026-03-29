@@ -1,0 +1,58 @@
+/* BeatTap styles - mobile-first */
+:root{
+	--bg:#071022;
+	--panel:#0f1724;
+	--accent:#ff6b6b;
+	--muted:#94a3b8;
+	--success:#22c55e;
+	--glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg),#051323);color:#e6eef8}
+.app{display:flex;
+    max-width: 640px;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction:column;min-height:100vh;align-items:center; max-width: 640px;}
+.topbar{width:100%;display:flex;justify-content:space-between;padding:12px 16px;background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,0.4)}
+.topbar .player,.topbar .status{font-size:14px}
+.screens{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:20px}
+.screen{max-width:420px;width:100%;background:var(--glass);padding:18px;border-radius:12px;backdrop-filter:blur(6px);text-align:center;transition:opacity 220ms ease, transform 220ms ease;opacity:1;transform:translateY(0)}
+.hidden{display:none}
+.screen.fade-in{opacity:1;transform:translateY(0)}
+.screen.fade-out{opacity:0;transform:translateY(8px)}
+h1{margin:8px 0 16px}
+button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+.home-actions{display:flex;gap:12px;justify-content:center}
+.field{margin-top:12px;text-align:left}
+.options{display:flex;gap:12px;margin-top:6px}
+input[type="text"],input[list],select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+.setup-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#exit-game{margin-left:10px}
+.exit-btn{background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.04);padding:6px 8px;border-radius:8px;font-weight:600}
+.exit-btn:hover{background:rgba(255,255,255,0.02)}
+#game-timer{font-size:18px;padding:6px 10px;background:#071822;border-radius:8px}
+.beat-indicators{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.beat-dot{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.06);transition:transform 0.12s,background 0.12s}
+.beat-dot.active{transform:scale(1.5);background:var(--muted)}
+.beat-dot.strong{background:var(--accent)}
+.tap-area{display:flex;justify-content:center}
+.tap-button{width:200px;height:200px;border-radius:50%;font-size:28px;background:linear-gradient(180deg,var(--accent),#ff3b5c);box-shadow:0 10px 30px rgba(255,107,107,0.18);display:flex;align-items:center;justify-content:center;border:6px solid rgba(255,255,255,0.04);transition:transform 120ms ease}
+.tap-button:active{transform:scale(0.96)}
+.tap-button.pulse{animation:tapPulse 360ms ease}
+@keyframes tapPulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.feedback{min-height:24px;font-weight:700}
+.feedback .perfect{color:var(--success)}
+.feedback .good{color:#f6e05e}
+.feedback .miss{color:#94a3b8}
+.results-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.credits{font-size:12px;padding:12px;color:rgba(255,255,255,0.4)}
+.scoreboard-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.score-row{display:flex;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,0.02);border-radius:8px}
+
+@media(min-width:720px){
+	.tap-button{width:260px;height:260px;font-size:32px}
+}

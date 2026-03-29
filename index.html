@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+	<title>BeatTap</title>
+	<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+	<div id="app" class="app">
+		<header class="topbar">
+			<div class="player">Name: <span id="top-name">Guest</span></div>
+			<div class="status">
+				<span id="top-score">Score: 0</span>
+				<span id="top-streak">Streak: 0</span>
+			</div>
+		</header>
+
+		<main class="screens">
+			<section id="screen-home" class="screen">
+				<h1>BeatTap</h1>
+				<div class="home-actions">
+					<button id="to-setup">Play</button>
+					<button id="view-scores">Scoreboard</button>
+				</div>
+			</section>
+
+			<section id="screen-setup" class="screen hidden">
+				<h2>Setup</h2>
+				<label>Player name
+					<input id="player-name" list="players-list" placeholder="Enter name or pick previous" />
+				</label>
+				<datalist id="players-list"></datalist>
+
+				<div class="field">
+					<label>Tempo</label>
+					<div class="options">
+						<label><input type="radio" name="tempo" value="60" /> Slow (60)</label>
+						<label><input type="radio" name="tempo" value="90" checked /> Medium (90)</label>
+						<label><input type="radio" name="tempo" value="120" /> Fast (120)</label>
+					</div>
+				</div>
+
+				<div class="field">
+					<label>Pattern</label>
+					<select id="pattern-select">
+						<option value="2">2-beat</option>
+						<option value="3">3-beat</option>
+						<option value="4" selected>4-beat</option>
+					</select>
+				</div>
+
+				<div class="setup-actions">
+					<button id="start-game">Start Round</button>
+					<button id="back-home">Back</button>
+				</div>
+			</section>
+
+			<section id="screen-game" class="screen hidden">
+				<div class="game-top">
+					<div id="game-timer">20</div>
+					<div id="game-feedback" class="feedback"></div>
+					<button id="exit-game" class="exit-btn">Exit</button>
+				</div>
+				<div id="beat-indicators" class="beat-indicators"></div>
+				<div class="tap-area">
+					<button id="tap-button" class="tap-button">Tap</button>
+				</div>
+			</section>
+
+			<section id="screen-results" class="screen hidden">
+				<h2>Results</h2>
+				<div id="result-summary"></div>
+				<div class="results-actions">
+					<button id="save-score">Save Score</button>
+					<button id="play-again">Play Again</button>
+					<button id="results-home">Home</button>
+				</div>
+			</section>
+
+			<section id="screen-scoreboard" class="screen hidden">
+				<h2>Scoreboard</h2>
+				<div id="scoreboard-root"></div>
+				<div class="results-actions">
+					<button id="scoreboard-back">Back</button>
+				</div>
+			</section>
+		</main>
+		<footer class="credits">Mobile-first rhythm game — Tap on the beat</footer>
+	</div>
+
+	<script type="module" src="./app.js"></script>
+</body>
+</html>
